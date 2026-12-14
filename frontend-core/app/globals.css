@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    /* Base: Warm near-black (#1a1310) */
+    --background: 18 24% 8%;
+    /* Text: Muted warm grey (stone-200 / #e7e5e4) */
+    --foreground: 24 6% 90%;
+    /* Surfaces: Flat warm dark grey (#28201E) */
+    --card: 12 14% 14%;
+    --card-foreground: 24 6% 90%;
+    --popover: 12 14% 14%;
+    --popover-foreground: 24 6% 90%;
+    /* Accent: Lava Red (#D93829) */
+    --primary: 5 70% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 15 12% 20%;
+    --secondary-foreground: 24 6% 90%;
+    --muted: 15 12% 18%;
+    /* Secondary text / labels: stone-400 (#a8a29e) */
+    --muted-foreground: 25 5% 64%;
+    --accent: 5 40% 18%;
+    --accent-foreground: 24 6% 95%;
+    --destructive: 5 70% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 15 8% 22%;
+    --input: 15 8% 22%;
+    --ring: 5 70% 51%;
+    --brand: 5 70% 51%;
+    --brand-foreground: 0 0% 100%;
+    --success: 24 55% 48%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 85% 50%;
+    --warning-foreground: 0 0% 100%;
+    --chart-1: 5 70% 51%;
+    --chart-2: 24 55% 48%;
+    --chart-3: 25 5% 64%;
+    --chart-4: 15 8% 22%;
+    --chart-5: 12 14% 14%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    background-attachment: fixed;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: fine) {
+  :root,
+  body,
+  html,
+  * {
+    cursor: url('/pen-cursor.png') 1 1, auto;
+    cursor: -webkit-image-set(url('/pen-cursor.png') 1x, url('/pen-cursor@2x.png') 2x) 1 1, auto;
+    cursor: image-set(url('/pen-cursor.png') 1x, url('/pen-cursor@2x.png') 2x) 1 1, auto;
+  }
+
+  a,
+  button,
+  [role="button"],
+  [type="button"],
+  [type="submit"],
+  [type="reset"],
+  select,
+  summary,
+  label[for],
+  .cursor-pointer {
+    cursor: url('/pen-cursor-pointer.png') 1 1, pointer !important;
+    cursor: -webkit-image-set(url('/pen-cursor-pointer.png') 1x, url('/pen-cursor-pointer@2x.png') 2x) 1 1, pointer !important;
+    cursor: image-set(url('/pen-cursor-pointer.png') 1x, url('/pen-cursor-pointer@2x.png') 2x) 1 1, pointer !important;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"],
+  textarea,
+  [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  :disabled,
+  [aria-disabled="true"],
+  .cursor-not-allowed {
+    cursor: not-allowed !important;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply rounded-xl border border-stone-800 bg-stone-900 shadow-none;
+  }
+
+  .surface-modal {
+    @apply rounded-2xl border border-stone-800 bg-stone-900 shadow-lg shadow-black/50;
+  }
+
+  .lava-btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-[#D93829] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#C22F21] active:bg-[#AB281B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D93829] focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .lava-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-stone-800 bg-stone-900 px-4 py-2 text-sm font-medium text-stone-200 transition-colors hover:bg-stone-800 hover:text-stone-100 active:bg-stone-800/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D93829] focus-visible:ring-offset-2 focus-visible:ring-offset-stone-950 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .lava-input {
+    @apply w-full rounded-lg border border-stone-800 bg-stone-900 px-3.5 py-2.5 text-sm text-stone-200 outline-none transition-colors placeholder:text-stone-500 focus:border-[#D93829] focus:ring-1 focus:ring-[#D93829] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

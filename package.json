@@ -1,0 +1,18 @@
+{
+  "name": "hireable-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Hireable — AI-Powered Education & Career Intelligence Platform (SVC Buildathon 2026 • PS01)",
+  "homepage": "https://placement-readiness-copilot.vercel.app",
+  "packageManager": "pnpm@11.24.0",
+  "scripts": {
+    "dev": "pnpm --dir frontend-core dev",
+    "build": "pnpm --dir frontend-core build",
+    "start": "pnpm --dir frontend-core start",
+    "lint": "pnpm --dir frontend-core lint",
+    "typecheck": "pnpm --dir frontend-core typecheck",
+    "test": "pnpm --dir frontend-core test",
+    "start:all": "bash ./start-all.sh",
+    "test:e2e": "bash ./run-e2e.sh"
+  }
+}
